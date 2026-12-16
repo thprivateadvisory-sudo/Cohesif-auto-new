@@ -346,11 +346,12 @@ p  { color: var(--ink-600); }
 .pro h2 { color: var(--white); }
 .pro .eyebrow { color: #8fb4ff; }
 .pro .section-head p { color: rgba(255,255,255,.72); }
-.pro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
 .pro-card { padding: 28px; border-radius: var(--r-lg); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
 .pro-card .k { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8fb4ff; }
 .pro-card h3 { color: var(--white); font-size: 22px; margin: 10px 0 10px; }
 .pro-card p { color: rgba(255,255,255,.68); font-size: 15px; }
+.pro-card a { color: #fff; text-decoration: underline; }
 .pro-points { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 40px 0 36px; }
 .pro-points li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.88); font-size: 15px; }
 .pro-points svg { width: 18px; height: 18px; color: #4ade80; }
