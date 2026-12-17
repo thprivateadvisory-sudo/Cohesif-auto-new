@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var FORM_ENDPOINT = 'https://formspree.io/f/mzdnndna';
+  var FORM_ENDPOINT = 'https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead';
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
