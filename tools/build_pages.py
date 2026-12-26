@@ -24,7 +24,8 @@ PHONE = "07 56 85 57 27"
 EMAIL = "cohesifauto@gmail.com"
 WA = "https://wa.me/33756855727?text=Bonjour%2C%20je%20cherche%20un%20v%C3%A9hicule%20%3A%20"
 TODAY = date.today().isoformat()
-ASSET_V = "5"
+ASSET_V = "9"
+JS_V = "5"
 
 NAV = [
     ("Chasseur auto", "chasseur-automobile.html"),
@@ -32,6 +33,7 @@ NAV = [
     ("Prestige", "voiture-prestige.html"),
     ("Entreprises", "vehicules-entreprise-lld.html"),
     ("Financement", "financement-voiture.html"),
+    ("Tarifs", "index.html#tarifs"),
     ("Guides", "guides.html"),
 ]
 
@@ -102,10 +104,16 @@ def head(title, description, path, og_image="img/og-cohesif-auto.jpg", schemas=(
 """
     for s in schemas:
         out += jsonld(s) + "\n"
+    out += '  <script src="/cohesif-lien.js" defer></script>\n'
     return out + "</head>\n<body>\n"
 
 
-def header():
+def cta_label(forfait):
+    """Bouton principal : les pages liées au forfait payant n'annoncent plus « gratuites »."""
+    return "Lancer ma recherche" if forfait else "Mes propositions gratuites"
+
+
+def header(forfait=None):
     nav = "\n".join(f'      <a href="{h}">{esc(l)}</a>' for l, h in NAV)
     mnav = "\n".join(f'    <a href="{h}">{esc(l)}</a>' for l, h in NAV)
     return f"""{ICON_SPRITE}
@@ -134,7 +142,7 @@ def header():
       <a class="header-phone" href="{PHONE_HREF}" aria-label="Appeler le {PHONE}">
         <svg><use href="#i-phone"/></svg><span>{PHONE}</span>
       </a>
-      <a href="#contact" class="btn btn-primary" data-track="header_cta">Mes propositions gratuites</a>
+      <a href="#contact" class="btn btn-primary" data-track="header_cta">{cta_label(forfait)}</a>
       <button class="menu-toggle" id="menuOpen" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg><use href="#i-menu"/></svg>
       </button>
@@ -154,7 +162,7 @@ def header():
 {mnav}
   </nav>
   <div class="mobile-menu-actions">
-    <a href="#contact" class="btn btn-primary btn-block">Mes propositions gratuites</a>
+    <a href="#contact" class="btn btn-primary btn-block">{cta_label(forfait)}</a>
     <a href="{PHONE_HREF}" class="btn btn-ghost btn-block"><svg><use href="#i-phone"/></svg>{PHONE}</a>
   </div>
 </div>
@@ -244,7 +252,13 @@ def related_html(slugs, title="À lire aussi"):
 """
 
 
-def contact_html(projet, source, title="Dites-nous ce que vous cherchez. On s'occupe du reste."):
+def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous cherchez. On s'occupe du reste."):
+    if forfait:
+        lead = f"Premier échange gratuit, souvent dans la journée. Recherche {forfait}, déduite de nos honoraires si vous achetez."
+        legal = "Demande gratuite et sans engagement."
+    else:
+        lead = "Propositions chiffrées sous 48h ouvrées, gratuitement et sans engagement. Souvent un premier appel dans la journée."
+        legal = "Gratuit et sans engagement."
     opts = "\n".join(
         f'            <option value="{esc(v)}"{" selected" if v == projet else ""}>{esc(l)}</option>'
         for v, l in PROJETS)
@@ -254,7 +268,7 @@ def contact_html(projet, source, title="Dites-nous ce que vous cherchez. On s'oc
     <div class="reveal">
       <span class="eyebrow">Parlons de votre projet</span>
       <h2>{esc(title)}</h2>
-      <p class="contact-lead">Propositions chiffrées sous 48h ouvrées, gratuitement et sans engagement. Souvent un premier appel dans la journée.</p>
+      <p class="contact-lead">{lead}</p>
       <div class="channels">
         <a class="channel" href="{PHONE_HREF}" data-track="contact_call">
           <span class="ci"><svg><use href="#i-phone"/></svg></span>
@@ -305,10 +319,10 @@ def contact_html(projet, source, title="Dites-nous ce que vous cherchez. On s'oc
         </div>
         <div class="field">
           <label for="cf-msg">Votre recherche <small>(modèle, budget, délai…)</small></label>
-          <textarea id="cf-msg" name="message" placeholder="ex : BMW X3 hybride, moins de 60 000 km, budget 40 000 €, livraison avant juin."></textarea>
+          <textarea id="cf-msg" name="message" placeholder="ex : BMW X3 hybride, moins de 60 000 km, budget 40 000 €, livraison avant juin."></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Recevoir mes propositions</button>
-        <p class="form-legal">Gratuit et sans engagement. <a href="confidentialite.html">Politique de confidentialité</a></p>
+        <p class="form-legal">{legal} <a href="confidentialite.html">Politique de confidentialité</a></p>
         <p class="form-error" role="alert"></p>
       </form>
       <div class="form-success" role="status">
@@ -386,7 +400,7 @@ def footer():
 
 
 def tail():
-    return f'<script src="main.js?v={ASSET_V}" defer></script>\n</body>\n</html>\n'
+    return f'<script src="main.js?v={JS_V}" defer></script>\n</body>\n</html>\n'
 
 
 # ---------------------------------------------------------------- pages
@@ -418,6 +432,11 @@ def read_minutes(body):
 
 def build_page(p):
     is_guide = p["kind"] == "guide"
+    forfait = p.get("forfait")  # prix du forfait de recherche affiché sur la page, sinon None
+    aside_defaut = "Dites-nous ce que vous cherchez : propositions chiffrées sous 48h, gratuitement."
+    if forfait:
+        lance = forfait if forfait.startswith("dès") else "lancée pour " + forfait
+        aside_defaut = f"Dites-nous ce que vous cherchez : premier échange gratuit, recherche {lance}, propositions sous 48h."
     parent = ("Guides", "guides.html") if is_guide else ("Services", "./#services")
     trail = [("Accueil", "./"), parent, (p["crumb"], p["slug"])]
     body, toc = add_ids_and_toc(p["body"])
@@ -452,7 +471,7 @@ def build_page(p):
         schemas.append(faq_schema(p["faq"]))
 
     out = head(p["title"], p["description"], p["slug"], og_image=og, schemas=schemas)
-    out += header()
+    out += header(forfait)
     media = ""
     if p.get("image"):
         src, alt, w, h = p["image"]
@@ -470,7 +489,7 @@ def build_page(p):
       </div>
       <ul class="hero-checks">
         <li><svg><use href="#i-check"/></svg>Propositions sous 48h</li>
-        <li><svg><use href="#i-check"/></svg>Gratuit et sans engagement</li>
+        <li><svg><use href="#i-check"/></svg>{"Premier échange gratuit" if forfait else "Gratuit et sans engagement"}</li>
         <li><svg><use href="#i-check"/></svg>Livraison partout en France</li>
       </ul>"""
     out += f"""
@@ -501,7 +520,7 @@ def build_page(p):
       {toc_html}
       <div class="aside-card dark">
         <h3>{esc(p.get('aside_title', 'On s’en occupe pour vous'))}</h3>
-        <p>{esc(p.get('aside_text', 'Dites-nous ce que vous cherchez : propositions chiffrées sous 48h, gratuitement.'))}</p>
+        <p>{esc(p.get('aside_text', aside_defaut))}</p>
         <a href="#contact" class="btn btn-primary" data-track="aside_cta">Recevoir mes propositions</a>
         <a href="{PHONE_HREF}" class="btn btn-ghost-light"><svg><use href="#i-phone"/></svg>{PHONE}</a>
       </div>
@@ -511,7 +530,7 @@ def build_page(p):
 """
     out += faq_html(p.get("faq"))
     out += related_html(p.get("related", []))
-    out += contact_html(p.get("projet", "Acheter un véhicule"), "Page " + p["slug"])
+    out += contact_html(p.get("projet", "Acheter un véhicule"), "Page " + p["slug"], forfait)
     out += "</main>\n" + footer() + tail()
     return out
 
@@ -524,7 +543,7 @@ def build_hub():
         "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + "/" + g["slug"]} for g in GUIDES],
     }]
     out = head(HUB["title"], HUB["description"], "guides.html", schemas=schemas)
-    out += header()
+    out += header("dès 99 €")
     guides = "\n".join(link_card(g) for g in GUIDES)
     services = "\n".join(link_card(s) for s in SERVICES)
     out += f"""
@@ -561,7 +580,7 @@ def build_hub():
   </div>
 </section>
 """
-    out += contact_html("Acheter un véhicule", "Page guides.html")
+    out += contact_html("Acheter un véhicule", "Page guides.html", "dès 99 €")
     out += "</main>\n" + footer() + tail()
     return out
 
@@ -569,7 +588,7 @@ def build_hub():
 def build_404():
     out = head("Page introuvable | Cohesif Auto", "Cette page n'existe pas ou a été déplacée.", "404.html", noindex=True)
     out = out.replace('href="styles.css', 'href="/styles.css')
-    out += header()
+    out += header("dès 99 €")
     cards = "\n".join(link_card(BY_SLUG[s]) for s in ("chasseur-automobile.html", "import-voiture-allemagne.html", "vehicules-entreprise-lld.html"))
     out += f"""
 <main>
@@ -605,7 +624,7 @@ def build_sitemap():
     urls += [(p["slug"], "0.9", "monthly") for p in SERVICES]
     urls += [("guides.html", "0.7", "weekly")]
     urls += [(p["slug"], "0.8", "monthly") for p in GUIDES]
-    urls += [(u, "0.2", "yearly") for u in ("mentions-legales.html", "confidentialite.html", "cgv.html")]
+    # Mentions légales, confidentialité et CGV : volontairement hors du sitemap.
     body = "\n".join(
         f"  <url>\n    <loc>{SITE}/{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
         for u, pr, c in urls)

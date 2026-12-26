@@ -33,6 +33,7 @@ PAGES = [
     # ================================================================ SERVICES
     {
         "slug": "chasseur-automobile.html",
+        "forfait": "dès 99 €",
         "kind": "service",
         "menu": "Chasseur automobile",
         "crumb": "Chasseur automobile",
@@ -40,7 +41,7 @@ PAGES = [
         "card_text": "On cherche, on vérifie, on négocie et on livre la voiture qu'il vous faut.",
         "service_type": "Chasseur automobile / mandataire auto",
         "title": "Chasseur automobile : on trouve votre voiture | Cohesif Auto",
-        "description": "Chasseur et mandataire auto : recherche en France et en Europe, contrôle, négociation, carte grise et livraison. Propositions gratuites sous 48h.",
+        "description": "Chasseur et mandataire auto : recherche en France et en Europe, contrôle, négociation, carte grise et livraison. Recherche dès 99 €, propositions sous 48h.",
         "eyebrow": "Chasseur automobile",
         "h1": "Un chasseur automobile qui trouve, vérifie et négocie pour vous",
         "lead": "Vous nous décrivez la voiture idéale et votre budget. On parcourt le marché français et européen, on écarte les mauvaises affaires et on vous présente uniquement des véhicules contrôlés, au prix total annoncé.",
@@ -79,16 +80,17 @@ PAGES = [
 <p>Si le véhicule idéal se trouve à l'étranger, nous gérons l'<a href="import-voiture-allemagne.html">import depuis l'Allemagne</a> ou depuis un <a href="import-voiture-europe.html">autre pays européen</a>, démarches comprises.</p>
 """,
         "faq": [
-            ("Combien coûte un chasseur automobile ?", "Le brief et les propositions sont gratuits. Nos honoraires dépendent du véhicule et du service ; ils figurent dans le devis écrit que vous recevez avant de vous engager, avec le prix total du véhicule livré."),
+            ("Combien coûte un chasseur automobile ?", "Le premier échange est gratuit. La recherche est lancée après paiement d'un forfait de 99 € en France, 149 € pour un import européen ou 249 € pour un véhicule de prestige ou de collection. Ce forfait est déduit de nos honoraires si vous achetez par notre intermédiaire. Nos honoraires sont fixes : 590 € pour un véhicule de moins de 15 000 €, 890 € de 15 000 à 30 000 €, 1 290 € de 30 000 à 60 000 €, 2,5 % au-delà (minimum 1 490 €), plus 300 € pour un import. Vous payez le véhicule directement au vendeur."),
             ("Quelle différence entre un chasseur automobile et un mandataire auto ?", "Le mandataire achète des véhicules (souvent neufs) auprès de concessionnaires européens pour les revendre ; le chasseur recherche un véhicule précis pour le compte de son client. Cohesif Auto combine les deux : recherche sur mesure et achat accompagné, en France comme à l'étranger."),
             ("En combien de temps trouvez-vous un véhicule ?", "Vous recevez des propositions sous 48h ouvrées. La livraison intervient généralement en 1 à 3 semaines pour un véhicule trouvé en France et en 4 à 8 semaines pour un import."),
-            ("Puis-je refuser les propositions ?", "Oui. Les propositions sont gratuites et sans engagement : vous ne vous engagez qu'au moment où vous choisissez un véhicule, sur la base d'un devis écrit."),
+            ("Puis-je refuser les propositions ?", "Oui, vous n'êtes jamais obligé d'acheter. Le forfait de recherche rémunère le travail effectué et reste acquis. Vous ne payez nos honoraires que si vous choisissez un véhicule, sur la base d'un devis écrit."),
             ("Reprenez-vous mon ancien véhicule ?", "Oui, la reprise est possible. Indiquez-le dans votre demande : nous l'estimons et la déduisons du prix final."),
         ],
         "related": ["import-voiture-allemagne.html", "guide-acheter-voiture-occasion-sans-arnaque.html", "financement-voiture.html"],
     },
     {
         "slug": "import-voiture-allemagne.html",
+        "forfait": "149 €",
         "kind": "service",
         "menu": "Import voiture Allemagne",
         "crumb": "Import voiture Allemagne",
@@ -137,6 +139,7 @@ PAGES = [
 <h2>Combien coûte un import d'Allemagne ?</h2>
 <p>Le prix final se compose du prix du véhicule, du transport, du coût de la carte grise (dont la taxe régionale et l'éventuel malus) et de nos honoraires. Pour un véhicule considéré comme neuf fiscalement (moins de 6 mois ou moins de 6 000 km), la TVA est due en France.</p>
 <p>Nous vous remettons un <strong>chiffrage complet avant l'achat</strong>, pour comparer avec le même modèle en France en toute transparence. Pour comprendre les taxes, lisez notre <a href="guide-malus-tva-voiture-importee.html">guide sur la TVA et le malus d'une voiture importée</a>.</p>
+<div class="callout warn"><p><strong>Malus 2027 :</strong> au 1ᵉʳ janvier 2027, le malus CO2 se déclenche dès 103&nbsp;g/km et peut atteindre 90&nbsp;000&nbsp;€. Le barème appliqué est celui de la date de première immatriculation en France. <a href="guide-malus-tva-voiture-importee.html">Ce qui change en 2027</a>.</p></div>
 """,
         "faq": [
             ("Combien de temps faut-il pour importer une voiture d'Allemagne ?", "Comptez en général 4 à 8 semaines entre l'achat et la livraison avec la carte grise française, selon le délai de transport et d'immatriculation."),
@@ -149,6 +152,7 @@ PAGES = [
     },
     {
         "slug": "import-voiture-europe.html",
+        "forfait": "149 €",
         "kind": "service",
         "menu": "Import voiture Europe",
         "crumb": "Import voiture Europe",
@@ -206,6 +210,7 @@ PAGES = [
     },
     {
         "slug": "voiture-prestige.html",
+        "forfait": "249 €",
         "kind": "service",
         "menu": "Voitures de prestige",
         "crumb": "Voitures de prestige",
@@ -319,7 +324,7 @@ PAGES = [
   <div class="sim-range">
     <div class="sim-range-top">
       <label for="simAmount">Prix du véhicule</label>
-      <output id="simAmountOut" for="simAmount">25 000 €</output>
+      <output id="simAmountOut" for="simAmount">25 000 €</output>
     </div>
     <input type="range" id="simAmount" min="5000" max="150000" step="1000" value="25000">
   </div>
@@ -414,6 +419,7 @@ PAGES = [
     },
     {
         "slug": "mandataire-auto-paris.html",
+        "forfait": "dès 99 €",
         "kind": "service",
         "menu": "Mandataire auto Paris",
         "crumb": "Mandataire auto Paris",
@@ -465,6 +471,7 @@ PAGES = [
     # ================================================================ GUIDES
     {
         "slug": "guide-importer-voiture-allemagne.html",
+        "forfait": "149 €",
         "kind": "guide",
         "menu": "Importer une voiture d'Allemagne",
         "crumb": "Importer une voiture d'Allemagne",
@@ -534,6 +541,7 @@ PAGES = [
     },
     {
         "slug": "guide-carte-grise-vehicule-importe.html",
+        "forfait": "149 €",
         "kind": "guide",
         "menu": "Carte grise d'un véhicule importé",
         "crumb": "Carte grise véhicule importé",
@@ -599,13 +607,15 @@ PAGES = [
     },
     {
         "slug": "guide-malus-tva-voiture-importee.html",
+        "forfait": "149 €",
         "kind": "guide",
         "menu": "TVA et malus d'une voiture importée",
         "crumb": "TVA et malus voiture importée",
         "card_title": "TVA et malus d'une voiture importée",
         "card_text": "Neuf ou occasion au sens fiscal, quitus, malus réduit : ce que vous paierez vraiment.",
         "published": "2026-10-06",
-        "title": "TVA et malus d'une voiture importée : les règles 2026",
+        "modified": "2026-12-16",
+        "title": "TVA et malus d'une voiture importée : les règles 2027",
         "description": "Voiture importée de l'UE : quand payer la TVA en France, comment fonctionne le malus sur une occasion importée et comment éviter les surprises.",
         "eyebrow": "Guide fiscalité",
         "h1": "TVA et malus d'une voiture importée : ce que vous paierez vraiment",
@@ -629,6 +639,7 @@ PAGES = [
 <h2>Le malus écologique sur une voiture importée</h2>
 <p>Le malus écologique s'applique lors de la <strong>première immatriculation en France</strong>, y compris pour une voiture d'occasion déjà immatriculée à l'étranger. Pour un véhicule d'occasion importé, le montant est <strong>réduit en fonction de son ancienneté</strong>.</p>
 <p>Le barème dépend des émissions de CO2 du véhicule et évolue chaque année, en général au 1er janvier. Une taxe sur la masse peut aussi s'appliquer aux véhicules lourds. Pour une sportive ou un gros SUV, ces montants peuvent changer complètement l'intérêt d'un import : c'est le premier point à vérifier.</p>
+<div class="callout warn"><p><strong>Ce qui change au 1ᵉʳ janvier 2027 :</strong> le malus CO2 se déclenche dès <strong>103 g/km</strong> (contre 108 g/km en 2026) et son plafond passe de 80&nbsp;000&nbsp;€ à <strong>90&nbsp;000&nbsp;€</strong>. Le malus au poids reste dû à partir de 1&nbsp;500&nbsp;kg, et le total des deux malus est plafonné à 90&nbsp;000&nbsp;€. C'est la <strong>date de première immatriculation en France</strong> qui fixe le barème, pas la date de commande. Les voitures 100&nbsp;% électriques restent exonérées. Quelques points sont encore discutés dans la loi de finances 2027 (règle des micro-hybrides)&nbsp;: nous vérifions le barème en vigueur pour chaque véhicule.</p></div>
 {cta("<strong>Vous hésitez sur un import ?</strong> On calcule TVA, malus et carte grise avant que vous ne vous engagiez.", "Chiffrer mon import")}
 
 <h2>Comment éviter les mauvaises surprises</h2>
@@ -722,6 +733,7 @@ PAGES = [
     },
     {
         "slug": "guide-acheter-voiture-occasion-sans-arnaque.html",
+        "forfait": "dès 99 €",
         "kind": "guide",
         "menu": "Acheter une occasion sans arnaque",
         "crumb": "Acheter une occasion sans arnaque",

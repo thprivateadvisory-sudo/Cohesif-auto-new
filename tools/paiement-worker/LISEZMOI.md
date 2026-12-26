@@ -13,7 +13,7 @@ Tableau de bord Stripe > **Développeurs** > **Clés API** :
 
 - copier la **clé publiable** (`pk_live_…`) ;
 - créer une **clé restreinte** nommée « Site Cohesif Auto », avec uniquement la permission
-  **PaymentIntents : écriture**, et la copier (`rk_live_…`).
+  **Checkout Sessions : écriture**, et la copier (`rk_live_…`).
 
 Ne jamais mettre la clé secrète ou restreinte dans le site ni l'envoyer par message.
 
