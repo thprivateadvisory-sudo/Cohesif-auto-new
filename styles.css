@@ -489,7 +489,8 @@ a.pole:hover { border-color: var(--ink-900); transform: translateY(-2px); }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1280px) {
+/* Le numéro reste visible dans la barre du haut : on évite que le menu déborde */
+@media (max-width: 1500px) {
   .header-phone span { display: none; }
   .nav { gap: 22px; }
 }
