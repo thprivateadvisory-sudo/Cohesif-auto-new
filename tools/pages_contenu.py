@@ -84,7 +84,7 @@ PAGES = [
             ("Quelle différence entre un chasseur automobile et un mandataire auto ?", "Le mandataire achète des véhicules (souvent neufs) auprès de concessionnaires européens pour les revendre ; le chasseur recherche un véhicule précis pour le compte de son client. Cohesif Auto combine les deux : recherche sur mesure et achat accompagné, en France comme à l'étranger."),
             ("En combien de temps trouvez-vous un véhicule ?", "Vous recevez des propositions sous 48h ouvrées. La livraison intervient généralement en 1 à 3 semaines pour un véhicule trouvé en France et en 4 à 8 semaines pour un import."),
             ("Puis-je refuser les propositions ?", "Oui, vous n'êtes jamais obligé d'acheter. Le forfait de recherche rémunère le travail effectué et reste acquis. Vous ne payez nos honoraires que si vous choisissez un véhicule, sur la base d'un devis écrit."),
-            ("Reprenez-vous mon ancien véhicule ?", "Oui, la reprise est possible. Indiquez-le dans votre demande : nous l'estimons et la déduisons du prix final."),
+            ("Reprenez-vous mon ancien véhicule ?", 'Oui, la reprise est possible. Indiquez-le dans votre demande : nous l\'estimons et la déduisons du prix final. Nous rachetons aussi votre voiture sans achat en échange, même à réparer : <a href="vendre-ma-voiture.html">vendre ma voiture</a>.'),
         ],
         "related": ["import-voiture-allemagne.html", "guide-acheter-voiture-occasion-sans-arnaque.html", "financement-voiture.html"],
     },
@@ -468,6 +468,86 @@ PAGES = [
         "related": ["chasseur-automobile.html", "import-voiture-allemagne.html", "vehicules-entreprise-lld.html"],
     },
 
+    {
+        "slug": "vendre-ma-voiture.html",
+        "vente": True,
+        "kind": "service",
+        "menu": "Vendre ma voiture",
+        "crumb": "Vendre ma voiture",
+        "card_title": "Vendez-nous votre voiture",
+        "card_text": "On rachète votre véhicule en l'état : roulant, en panne, accidenté ou à refaire.",
+        "service_type": "Rachat de véhicules d'occasion",
+        "title": "Vendre sa voiture, même en panne | Cohesif Auto",
+        "description": "Cohesif Auto rachète votre voiture en l'état : roulante, en panne, accidentée ou sans contrôle technique. Décrivez-la en 2 minutes, réponse sous 48h ouvrées.",
+        "eyebrow": "Rachat de véhicules",
+        "h1": "Vendez-nous votre voiture, même s'il y a tout à refaire",
+        "lead": "Elle roule bien, elle est en panne, accidentée ou sans contrôle technique ? Décrivez-la telle qu'elle est. On l'étudie, on vous fait une offre et on vient la récupérer.",
+        "image": IMG_CLIO,
+        "projet": "Vendre un véhicule",
+        "cta": "Proposer ma voiture",
+        "aside_title": "Votre voiture nous intéresse",
+        "aside_text": "Quelques informations suffisent. Réponse sous 48h ouvrées, gratuite et sans engagement.",
+        "body": f"""
+<h2>Les voitures que nous rachetons</h2>
+<p>Nous achetons des véhicules d'occasion pour les remettre en état et les revendre. Les réparations ne nous font donc pas peur : inutile d'engager des frais avant de nous contacter.</p>
+{included([
+    ("check", "Elle roule bien", "Vous voulez vendre sans annonce, sans visites et sans négocier avec des inconnus"),
+    ("gear", "Des réparations à prévoir", "Embrayage, distribution, freins, carrosserie, voyant allumé"),
+    ("x", "En panne", "Moteur, boîte de vitesses, électronique, ou immobilisée depuis longtemps"),
+    ("shield", "Accidentée", "Choc avant, arrière ou latéral, avec ou sans rapport d'expert"),
+    ("doc", "Contrôle technique", "Dépassé, refusé ou jamais refait"),
+    ("fleet", "Utilitaires et sociétés", "Fourgons, véhicules de service, petits lots de fin de contrat"),
+])}
+<p>Nous étudions chaque véhicule, puis nous vous disons franchement si nous pouvons le reprendre et à quel prix.</p>
+{cta("<strong>Un doute sur l'état de votre voiture ?</strong> Décrivez-la quand même, on vous répond dans tous les cas.", "Proposer ma voiture")}
+
+<h2>Comment ça se passe</h2>
+<ol class="num">
+<li><strong>Vous décrivez la voiture</strong> : modèle, année, kilométrage, état. Deux minutes suffisent, et des photos sur WhatsApp nous aident à être précis.</li>
+<li><strong>On vous répond sous 48h ouvrées</strong>, avec une première estimation ou quelques questions.</li>
+<li><strong>On voit la voiture</strong> et on confirme notre offre. Vous êtes libre de refuser.</li>
+<li><strong>On signe et on la récupère</strong> : papiers de vente faits ensemble, paiement, puis enlèvement sur rendez-vous, même si elle ne roule plus.</li>
+</ol>
+
+<h2>Ce qui fait le prix</h2>
+<p>Notre offre part de la valeur du même modèle en bon état, dont on retire ce qu'il faut dépenser pour la remettre sur la route. Les points qui comptent le plus :</p>
+<ul>
+<li><strong>Le modèle, la motorisation et l'année</strong>, car certaines versions se revendent mieux que d'autres.</li>
+<li><strong>Le kilométrage et l'entretien</strong> : un carnet à jour et des factures font monter le prix.</li>
+<li><strong>Les travaux à prévoir</strong> : plus vous êtes précis, plus l'estimation est juste.</li>
+<li><strong>Le lieu</strong>, si la voiture doit être remorquée.</li>
+</ul>
+<p>Signalez les défauts que vous connaissez : l'offre n'aura pas à changer le jour où nous verrons la voiture.</p>
+
+<h2>Voiture en panne ou sans contrôle technique : ce que dit la règle</h2>
+<ul>
+<li><strong>Sans contrôle technique</strong> : un particulier qui vend à un professionnel de l'automobile n'a pas à en fournir un.</li>
+<li><strong>Voiture qui ne peut plus rouler</strong> : elle ne peut pas être vendue à un particulier, même en pièces détachées. Seul un professionnel de l'automobile peut l'acheter.</li>
+<li><strong>Voiture bonne pour la casse</strong> : elle doit être remise à un centre agréé pour les véhicules hors d'usage (VHU). Si c'est le cas de la vôtre, on vous le dit.</li>
+<li><strong>Voiture classée par un expert</strong> après un accident (économiquement irréparable ou gravement endommagée) : précisez-le, car la vente suit une procédure particulière.</li>
+</ul>
+<p>Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1707" target="_blank" rel="noopener">Service-Public, vendre ou donner son véhicule</a> et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F17375" target="_blank" rel="noopener">véhicule non roulant</a>.</p>
+
+<h2>Les papiers à préparer</h2>
+<ul>
+<li><strong>La carte grise</strong>, à barrer le jour de la vente avec la mention « vendu le », la date, l'heure et votre signature.</li>
+<li><strong>Le certificat de situation administrative</strong> (non-gage) de moins de 15 jours, gratuit sur le site officiel HistoVec.</li>
+<li><strong>Le certificat de cession</strong> (cerfa n° 15776), rempli et signé ensemble en deux exemplaires.</li>
+<li><strong>Une pièce d'identité</strong> au nom du titulaire de la carte grise.</li>
+<li><strong>Le carnet, les factures et les doubles de clés</strong>, si vous les avez.</li>
+</ul>
+<p>Après la vente, il vous reste à la déclarer en ligne sur le site de l'ANTS sous 15 jours et à prévenir votre assureur. On vous guide si besoin.</p>
+""",
+        "faq": [
+            ("Rachetez-vous une voiture en panne ou qui ne démarre plus ?", "Oui, nous étudions les voitures en panne, même immobilisées. Décrivez la panne si vous la connaissez et indiquez où se trouve le véhicule : nous organisons l'enlèvement."),
+            ("Puis-je vendre ma voiture sans contrôle technique ?", "Oui, à un professionnel de l'automobile : le contrôle technique n'est pas exigé dans ce cas. S'il existe un procès-verbal, même défavorable, montrez-le-nous : il nous aide à estimer les réparations."),
+            ("Faut-il réparer ou nettoyer la voiture avant ?", "Non. Nous l'achetons en l'état. Dites-nous simplement ce qui ne va pas."),
+            ("L'estimation est-elle payante ?", "Non, elle est gratuite et sans engagement. Vous restez libre de refuser notre offre."),
+            ("Ma voiture a encore un crédit ou un gage, est-ce possible ?", "Un gage bloque le changement de carte grise : il faut d'abord solder le crédit et faire lever le gage. En LOA ou en LLD, la voiture appartient à l'organisme de financement, dont l'accord est nécessaire. Signalez-le dans votre message, nous regardons ensemble."),
+            ("Puis-je vendre ma voiture et en acheter une autre avec vous ?", 'Oui. Nous estimons votre voiture actuelle et nous pouvons <a href="chasseur-automobile.html">rechercher la suivante</a> en même temps.'),
+        ],
+        "related": ["chasseur-automobile.html", "financement-voiture.html", "vehicules-entreprise-lld.html"],
+    },
     # ================================================================ GUIDES
     {
         "slug": "guide-importer-voiture-allemagne.html",

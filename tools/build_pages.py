@@ -23,19 +23,26 @@ PHONE_HREF = "tel:+33756855727"
 PHONE = "07 56 85 57 27"
 EMAIL = "cohesifauto@gmail.com"
 WA = "https://wa.me/33756855727?text=Bonjour%2C%20je%20cherche%20un%20v%C3%A9hicule%20%3A%20"
+WA_VENTE = "https://wa.me/33756855727?text=Bonjour%2C%20je%20souhaite%20vendre%20ma%20voiture%20%3A%20"
 TODAY = date.today().isoformat()
-ASSET_V = "10"
-JS_V = "5"
+ASSET_V = "12"
+JS_V = "7"
+STOCK_V = "1"
 
 NAV = [
+    ("Acheter", "nos-vehicules.html"),
+    ("Vendre", "vendre-ma-voiture.html"),
     ("Chasseur auto", "chasseur-automobile.html"),
-    ("Import Allemagne", "import-voiture-allemagne.html"),
+    ("Import", "import-voiture-allemagne.html"),
     ("Prestige", "voiture-prestige.html"),
     ("Entreprises", "vehicules-entreprise-lld.html"),
     ("Financement", "financement-voiture.html"),
     ("Tarifs", "index.html#tarifs"),
     ("Guides", "guides.html"),
 ]
+
+# Neuf entrées ne tiennent pas dans la barre : Prestige reste dans le menu mobile, l'accueil et le pied de page.
+NAV_BARRE = [n for n in NAV if n[0] != "Prestige"]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 SERVICES = [p for p in PAGES if p["kind"] == "service"]
@@ -44,6 +51,7 @@ GUIDES = [p for p in PAGES if p["kind"] == "guide"]
 PROJETS = [
     ("Acheter un véhicule", "Acheter un véhicule"),
     ("Importer d'Europe", "Importer un véhicule d'Europe"),
+    ("Vendre un véhicule", "Vendre mon véhicule"),
     ("Flotte entreprise", "Véhicules pour mon entreprise"),
     ("Pièce de collection", "Pièce rare / collection"),
     ("Financement", "Financement"),
@@ -58,7 +66,7 @@ def esc(s):
 
 
 def strip_tags(s):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+    return re.sub(r" ([.,])", r"\1", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
 
 
 def jsonld(obj):
@@ -108,13 +116,15 @@ def head(title, description, path, og_image="img/og-cohesif-auto.jpg", schemas=(
     return out + "</head>\n<body>\n"
 
 
-def cta_label(forfait):
+def cta_label(forfait, vente=False):
     """Bouton principal : les pages liées au forfait payant n'annoncent plus « gratuites »."""
+    if vente:
+        return "Proposer ma voiture"
     return "Lancer ma recherche" if forfait else "Mes propositions gratuites"
 
 
-def header(forfait=None):
-    nav = "\n".join(f'      <a href="{h}">{esc(l)}</a>' for l, h in NAV)
+def header(forfait=None, vente=False):
+    nav = "\n".join(f'      <a href="{h}">{esc(l)}</a>' for l, h in NAV_BARRE)
     mnav = "\n".join(f'    <a href="{h}">{esc(l)}</a>' for l, h in NAV)
     return f"""{ICON_SPRITE}
 <div class="topbar">
@@ -142,7 +152,7 @@ def header(forfait=None):
       <a class="header-phone" href="{PHONE_HREF}" aria-label="Appeler le {PHONE}">
         <svg><use href="#i-phone"/></svg><span>{PHONE}</span>
       </a>
-      <a href="#contact" class="btn btn-primary" data-track="header_cta">{cta_label(forfait)}</a>
+      <a href="#contact" class="btn btn-primary" data-track="header_cta">{cta_label(forfait, vente)}</a>
       <button class="menu-toggle" id="menuOpen" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg><use href="#i-menu"/></svg>
       </button>
@@ -162,7 +172,7 @@ def header(forfait=None):
 {mnav}
   </nav>
   <div class="mobile-menu-actions">
-    <a href="#contact" class="btn btn-primary btn-block">{cta_label(forfait)}</a>
+    <a href="#contact" class="btn btn-primary btn-block">{cta_label(forfait, vente)}</a>
     <a href="{PHONE_HREF}" class="btn btn-ghost btn-block"><svg><use href="#i-phone"/></svg>{PHONE}</a>
   </div>
 </div>
@@ -252,8 +262,10 @@ def related_html(slugs, title="À lire aussi"):
 """
 
 
-def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous cherchez. On s'occupe du reste."):
-    if forfait:
+def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous cherchez. On s'occupe du reste.", lead=None):
+    if lead:
+        legal = "Demande gratuite et sans engagement."
+    elif forfait:
         lead = f"Premier échange gratuit, souvent dans la journée. Recherche {forfait}, déduite de nos honoraires si vous achetez."
         legal = "Demande gratuite et sans engagement."
     else:
@@ -337,7 +349,136 @@ def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous che
 """
 
 
-def footer():
+def vente_html(source):
+    """Formulaire de la page « Vendre ma voiture ». Les champs data-recap sont réunis
+    par main.js dans le message envoyé à l'Espace Groupe Cohesif."""
+    etats = [
+        ("Roule bien", "check", "Roule bien", "Rien d'important à signaler", " required"),
+        ("Roule, réparations à prévoir", "gear", "À réparer", "Elle roule, avec des travaux", ""),
+        ("En panne, ne roule plus", "truck", "En panne", "Elle ne roule plus", ""),
+        ("Accidentée", "car", "Accidentée", "Choc ou carrosserie abîmée", ""),
+    ]
+    choix = "\n".join(f"""            <label class="choice">
+              <input type="radio" name="etat" value="{esc(v)}" data-recap="État"{c}>
+              <svg aria-hidden="true"><use href="#i-{i}"/></svg>
+              <b>{esc(b)}</b>
+              <small>{esc(t)}</small>
+            </label>""" for v, i, b, t, c in etats)
+
+    def options(vals):
+        return "".join(f"<option>{esc(v)}</option>" for v in vals)
+
+    return f"""
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Votre voiture</span>
+      <h2>Décrivez-la telle qu'elle est. On vous répond sous 48h.</h2>
+      <p class="contact-lead">Estimation gratuite et sans engagement. Avec quelques photos sur WhatsApp, elle sera plus précise : extérieur, intérieur, compteur et défauts.</p>
+      <div class="channels">
+        <a class="channel" href="{WA_VENTE}" target="_blank" rel="noopener" data-track="contact_whatsapp">
+          <span class="ci wa"><svg><use href="#i-wa"/></svg></span>
+          <div><small>WhatsApp</small><b>Envoyer des photos</b></div>
+        </a>
+        <a class="channel" href="{PHONE_HREF}" data-track="contact_call">
+          <span class="ci"><svg><use href="#i-phone"/></svg></span>
+          <div><small>Téléphone</small><b>{PHONE}</b></div>
+        </a>
+        <a class="channel" href="mailto:{EMAIL}">
+          <span class="ci"><svg><use href="#i-mail"/></svg></span>
+          <div><small>Email</small><b>{EMAIL}</b></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lead-card reveal">
+      <div class="lead-card-head">
+        <h2>Proposer ma voiture</h2>
+        <p>2 minutes suffisent. Dites-nous ce que vous savez, on complète ensemble au téléphone.</p>
+      </div>
+      <form class="lead-form" id="venteForm" novalidate data-source="{esc(source)}">
+        <input type="hidden" name="projet" value="Vendre un véhicule">
+        <div class="field">
+          <label for="vf-modele">Marque et modèle</label>
+          <input id="vf-modele" name="modele" type="text" required maxlength="120" autocomplete="off" placeholder="ex : Peugeot 308 1.6 HDi" data-recap="Véhicule">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="vf-annee">Année</label>
+            <input id="vf-annee" name="annee" type="text" required inputmode="numeric" pattern="(19|20)[0-9]{{2}}" maxlength="4" title="Année sur 4 chiffres, par exemple 2015" autocomplete="off" placeholder="2015" data-recap="Année">
+          </div>
+          <div class="field">
+            <label for="vf-km">Kilométrage <small>(même approximatif)</small></label>
+            <input id="vf-km" name="km" type="text" required inputmode="numeric" maxlength="12" autocomplete="off" placeholder="145 000" data-recap="Kilométrage">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="vf-energie">Énergie</label>
+            <select id="vf-energie" name="energie" data-recap="Énergie"><option value="">À préciser</option>{options(["Essence", "Diesel", "Hybride", "Électrique", "GPL ou E85"])}</select>
+          </div>
+          <div class="field">
+            <label for="vf-boite">Boîte de vitesses</label>
+            <select id="vf-boite" name="boite" data-recap="Boîte"><option value="">À préciser</option>{options(["Manuelle", "Automatique"])}</select>
+          </div>
+        </div>
+        <fieldset class="field choice-set">
+          <legend>Son état</legend>
+          <div class="choice-grid">
+{choix}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="vf-travaux">Défauts et travaux à prévoir <small>(facultatif)</small></label>
+          <textarea id="vf-travaux" name="travaux" maxlength="1500" placeholder="ex : embrayage à changer, voyant moteur allumé, rayure sur l'aile droite." data-recap="Défauts et travaux"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="vf-ct">Contrôle technique</label>
+            <select id="vf-ct" name="controle_technique" data-recap="Contrôle technique"><option value="">Je ne sais pas</option>{options(["Valide", "Dépassé", "Refusé, contre-visite à faire", "Pas encore soumis"])}</select>
+          </div>
+          <div class="field">
+            <label for="vf-prix">Prix souhaité <small>(facultatif)</small></label>
+            <input id="vf-prix" name="prix" type="text" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="ex : 3 500 €" data-recap="Prix souhaité">
+          </div>
+        </div>
+        <div class="field">
+          <label for="vf-lieu">Où se trouve la voiture ?</label>
+          <input id="vf-lieu" name="lieu" type="text" required maxlength="80" autocomplete="off" placeholder="Code postal ou ville" data-recap="Lieu">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="vf-nom">Prénom et nom</label>
+            <input id="vf-nom" name="nom" type="text" required maxlength="100" autocomplete="name" placeholder="Jean Dupont">
+          </div>
+          <div class="field">
+            <label for="vf-tel">Téléphone</label>
+            <input id="vf-tel" name="telephone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+          </div>
+        </div>
+        <div class="field">
+          <label for="vf-email">Email <small>(facultatif)</small></label>
+          <input id="vf-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="vous@exemple.fr">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Recevoir mon estimation</button>
+        <p class="form-legal">Gratuit et sans engagement. Vos données servent uniquement à traiter votre demande. <a href="confidentialite.html">Politique de confidentialité</a></p>
+        <p class="form-error" role="alert"></p>
+      </form>
+      <div class="form-success" role="status">
+        <div class="ok"><svg><use href="#i-check"/></svg></div>
+        <h3>Demande bien reçue !</h3>
+        <p>On vous répond sous 48h ouvrées. Envoyez-nous dès maintenant quelques photos : extérieur, intérieur, compteur et défauts.</p>
+        <a class="btn btn-wa" href="{WA_VENTE}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Envoyer mes photos</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def footer(vente=False):
+    wa = WA_VENTE if vente else WA
+    barre = "Vendre" if vente else "Mes propositions"
     svc = "\n".join(f'          <li><a href="{p["slug"]}">{esc(p["menu"])}</a></li>' for p in SERVICES)
     gd = "\n".join(f'          <li><a href="{p["slug"]}">{esc(p["menu"])}</a></li>' for p in GUIDES)
     return f"""
@@ -346,11 +487,12 @@ def footer():
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="img/logo-cohesif-auto-white.webp" alt="Cohesif Auto" loading="lazy" width="173" height="34">
-        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
+        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, rachat de voitures, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
       </div>
       <div>
         <h4>Services</h4>
         <ul>
+          <li><a href="nos-vehicules.html">Nos véhicules à vendre</a></li>
 {svc}
         </ul>
       </div>
@@ -387,14 +529,14 @@ def footer():
   </div>
 </footer>
 
-<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" data-track="float_whatsapp">
+<a class="wa-float" href="{wa}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" data-track="float_whatsapp">
   <svg><use href="#i-wa"/></svg>
 </a>
 
 <nav class="mobile-bar" id="mobileBar" aria-label="Contact rapide">
   <a class="mb-call" href="{PHONE_HREF}" data-track="bar_call"><svg><use href="#i-phone"/></svg>Appeler</a>
-  <a class="mb-wa" href="{WA}" target="_blank" rel="noopener" data-track="bar_whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-  <a class="mb-quote" href="#contact" data-track="bar_quote">Mes propositions</a>
+  <a class="mb-wa" href="{wa}" target="_blank" rel="noopener" data-track="bar_whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="mb-quote" href="#contact" data-track="bar_quote">{barre}</a>
 </nav>
 """
 
@@ -433,6 +575,7 @@ def read_minutes(body):
 def build_page(p):
     is_guide = p["kind"] == "guide"
     forfait = p.get("forfait")  # prix du forfait de recherche affiché sur la page, sinon None
+    vente = p.get("vente", False)  # page de rachat : le visiteur vend, il ne cherche pas
     aside_defaut = "Dites-nous ce que vous cherchez : propositions chiffrées sous 48h, gratuitement."
     if forfait:
         lance = forfait if forfait.startswith("dès") else "lancée pour " + forfait
@@ -471,7 +614,7 @@ def build_page(p):
         schemas.append(faq_schema(p["faq"]))
 
     out = head(p["title"], p["description"], p["slug"], og_image=og, schemas=schemas)
-    out += header(forfait)
+    out += header(forfait, vente)
     media = ""
     if p.get("image"):
         src, alt, w, h = p["image"]
@@ -482,15 +625,17 @@ def build_page(p):
     meta = ""
     if is_guide:
         meta = f'<div class="page-meta"><span>Guide Cohesif Auto</span><span>Lecture : {minutes} min</span><span>Mis à jour le {date.fromisoformat(p.get("modified", p.get("published", "2026-10-06"))).strftime("%d/%m/%Y")}</span></div>'
+    checks = ["Propositions sous 48h", "Premier échange gratuit" if forfait else "Gratuit et sans engagement", "Livraison partout en France"]
+    if vente:
+        checks = ["Réponse sous 48h ouvrées", "Sans contrôle technique", "On vient la chercher"]
+    checks_html = "\n".join(f'        <li><svg><use href="#i-check"/></svg>{esc(c)}</li>' for c in checks)
     ctas = "" if is_guide else f"""
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary" data-track="page_hero_cta">{esc(p.get('cta', 'Recevoir mes propositions'))} <svg><use href="#i-arrow"/></svg></a>
         <a href="{PHONE_HREF}" class="btn btn-ghost-light"><svg><use href="#i-phone"/></svg>{PHONE}</a>
       </div>
       <ul class="hero-checks">
-        <li><svg><use href="#i-check"/></svg>Propositions sous 48h</li>
-        <li><svg><use href="#i-check"/></svg>{"Premier échange gratuit" if forfait else "Gratuit et sans engagement"}</li>
-        <li><svg><use href="#i-check"/></svg>Livraison partout en France</li>
+{checks_html}
       </ul>"""
     out += f"""
 <main>
@@ -521,7 +666,7 @@ def build_page(p):
       <div class="aside-card dark">
         <h3>{esc(p.get('aside_title', 'On s’en occupe pour vous'))}</h3>
         <p>{esc(p.get('aside_text', aside_defaut))}</p>
-        <a href="#contact" class="btn btn-primary" data-track="aside_cta">Recevoir mes propositions</a>
+        <a href="#contact" class="btn btn-primary" data-track="aside_cta">{"Proposer ma voiture" if vente else "Recevoir mes propositions"}</a>
         <a href="{PHONE_HREF}" class="btn btn-ghost-light"><svg><use href="#i-phone"/></svg>{PHONE}</a>
       </div>
     </aside>
@@ -530,8 +675,11 @@ def build_page(p):
 """
     out += faq_html(p.get("faq"))
     out += related_html(p.get("related", []))
-    out += contact_html(p.get("projet", "Acheter un véhicule"), "Page " + p["slug"], forfait)
-    out += "</main>\n" + footer() + tail()
+    if vente:
+        out += vente_html("Page " + p["slug"])
+    else:
+        out += contact_html(p.get("projet", "Acheter un véhicule"), "Page " + p["slug"], forfait)
+    out += "</main>\n" + footer(vente) + tail()
     return out
 
 
@@ -585,6 +733,60 @@ def build_hub():
     return out
 
 
+def stock_vide():
+    return """<div class="stock-vide">
+        <h2>Aucun véhicule en vente pour le moment</h2>
+        <p>Nos prochaines voitures arrivent ici dès qu'elles sont prêtes. Dites-nous ce que vous cherchez : on vous appelle si l'une d'elles vous correspond.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary" data-track="stock_vide">Dire ce que je cherche</a>
+          <a href="vendre-ma-voiture.html" class="btn btn-ghost">Vendre ma voiture</a>
+        </div>
+      </div>"""
+
+
+def build_stock():
+    """Page « Nos véhicules à vendre » : la liste vient de l'Espace Groupe Cohesif (stock.js)."""
+    slug, h1 = "nos-vehicules.html", "Nos véhicules à vendre"
+    desc = "Voitures d'occasion vendues par Cohesif Auto : photos, carnet d'entretien, contrôle technique et défauts annoncés. Garantie légale de conformité comprise."
+    trail = [("Accueil", "./"), (h1, slug)]
+    schemas = [breadcrumb_schema(trail), {
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
+        "url": SITE + "/" + slug, "provider": ORG}]
+    out = head("Voitures d'occasion à vendre | Cohesif Auto", desc, slug, schemas=schemas)
+    out += header("dès 99 €")
+    out += f"""
+<main>
+<section class="page-hero no-media">
+  <div class="container">
+    <div>
+      {breadcrumb_html(trail)}
+      <span class="eyebrow">Voitures d'occasion</span>
+      <h1>{h1}</h1>
+      <p class="hero-lead">Des voitures que nous avons achetées, remises en état et que nous vendons nous-mêmes. Le prix, l'entretien et les défauts sont affichés.</p>
+      <ul class="hero-checks">
+        <li><svg><use href="#i-check"/></svg>Travaux notés dans un carnet</li>
+        <li><svg><use href="#i-check"/></svg>Défauts photographiés</li>
+        <li><svg><use href="#i-check"/></svg>Garantie légale de conformité</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="stock" aria-live="polite">
+      {stock_vide()}
+    </div>
+  </div>
+</section>
+"""
+    out += related_html(["chasseur-automobile.html", "financement-voiture.html", "vendre-ma-voiture.html"], "Vous ne trouvez pas la bonne voiture ?")
+    out += contact_html("Acheter un véhicule", "Page " + slug, title="Dites-nous quelle voiture il vous faut.",
+                        lead="On vous appelle si une voiture de notre stock vous correspond. Nous pouvons aussi la chercher pour vous ailleurs, en France ou en Europe : recherche dès 99 €, déduite de nos honoraires si vous achetez.")
+    out += "</main>\n" + footer() + f'<script src="stock.js?v={STOCK_V}" defer></script>\n' + tail()
+    return out
+
+
 def build_404():
     out = head("Page introuvable | Cohesif Auto", "Cette page n'existe pas ou a été déplacée.", "404.html", noindex=True)
     out = out.replace('href="styles.css', 'href="/styles.css')
@@ -620,7 +822,7 @@ def build_404():
 
 
 def build_sitemap():
-    urls = [("", "1.0", "weekly")]
+    urls = [("", "1.0", "weekly"), ("nos-vehicules.html", "0.9", "daily")]
     urls += [(p["slug"], "0.9", "monthly") for p in SERVICES]
     urls += [("guides.html", "0.7", "weekly")]
     urls += [(p["slug"], "0.8", "monthly") for p in GUIDES]
@@ -637,11 +839,12 @@ def build_llms():
         "",
         "> Cohesif Auto (cohesifauto.fr) est un mandataire et chasseur automobile du Groupe Cohesif, basé à Paris (75015). "
         "Il recherche, contrôle, achète et livre des véhicules neufs et d'occasion trouvés en France ou importés d'Europe (Allemagne, Belgique, Italie, Espagne, Pays-Bas), "
-        "gère la carte grise, équipe les entreprises (LLD, LOA, achat, utilitaires) et recherche des pièces de collection. Propositions chiffrées gratuites sous 48 h, livraison partout en France.",
+        "gère la carte grise, rachète les voitures des particuliers et des entreprises en l'état (en panne, accidentées ou à réparer comprises), équipe les entreprises (LLD, LOA, achat, utilitaires) et recherche des pièces de collection. Propositions chiffrées gratuites sous 48 h, livraison partout en France.",
         "",
         f"Contact : +33 7 56 85 57 27 (téléphone et WhatsApp) · {EMAIL} · 200 rue de la Croix-Nivert, 75015 Paris. Financement via Cohesif Leasing.",
         "",
         "## Services",
+        f"- [Nos véhicules à vendre]({SITE}/nos-vehicules.html) : Voitures d'occasion achetées, remises en état et vendues par Cohesif Auto.",
     ]
     lines += [f"- [{p['card_title']}]({SITE}/{p['slug']}) : {p['card_text']}" for p in SERVICES]
     lines += ["", "## Guides"]
@@ -654,7 +857,8 @@ def french_spacing(page):
     head_part, sep, body_part = page.partition("<body>")
 
     def fix(m):
-        return ">" + re.sub(r" ([?!:;»])", "\u00a0\\1", re.sub(r"« ", "«\u00a0", m.group(1))) + "<"
+        t = re.sub(r" ([?!:;»])", "\u00a0\\1", re.sub(r"« ", "«\u00a0", m.group(1)))
+        return ">" + re.sub(r"(?<=\d) (?=€|000\b|[0-9]{3} €)", "\u00a0", t) + "<"
 
     return head_part + sep + re.sub(r">([^<]+)<", fix, body_part)
 
@@ -671,6 +875,7 @@ if __name__ == "__main__":
     for p in PAGES:
         write(p["slug"], build_page(p))
     write("guides.html", build_hub())
+    write("nos-vehicules.html", build_stock())
     write("404.html", build_404())
     write("sitemap.xml", build_sitemap())
     write("llms.txt", build_llms())

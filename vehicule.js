@@ -13,7 +13,7 @@
 
   function message(titre, texte) {
     main.setAttribute('aria-busy', 'false');
-    main.innerHTML = '<section class="vh-vide"><h1>' + titre + '</h1><p>' + texte + '</p><p class="vh-actions"><a class="btn btn-primary" href="tel:+33756855727">Appeler le 07 56 85 57 27</a><a class="btn vh-second" href="/">Voir cohesifauto.fr</a></p></section>';
+    main.innerHTML = '<section class="vh-vide"><h1>' + titre + '</h1><p>' + texte + '</p><p class="vh-actions"><a class="btn btn-primary" href="tel:+33756855727">Appeler le 07 56 85 57 27</a><a class="btn vh-second" href="/nos-vehicules.html">Voir nos véhicules</a></p></section>';
   }
 
   function peindre(d) {

@@ -111,6 +111,20 @@
     });
   });
 
+  // Le champ libre du formulaire de contact s'adapte quand le visiteur veut vendre.
+  var projet = $('#cf-projet'), msg = $('#cf-msg');
+  if (projet && msg) {
+    var msgLabel = $('label[for="cf-msg"]');
+    var achat = [msgLabel.innerHTML, msg.placeholder];
+    var adapte = function () {
+      var vend = projet.value === 'Vendre un véhicule';
+      msgLabel.innerHTML = vend ? 'Votre véhicule <small>(modèle, année, km, état…)</small>' : achat[0];
+      msg.placeholder = vend ? 'ex : Renault Clio 2014, 140 000 km, embrayage à refaire, visible à Créteil.' : achat[1];
+    };
+    projet.addEventListener('change', adapte);
+    adapte();
+  }
+
   // ===== Envoi générique des formulaires =====
   function wireForm(form) {
     var card = form.parentElement;
@@ -129,6 +143,15 @@
 
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+      // Page « Vendre ma voiture » : la fiche du véhicule est réunie dans un message lisible.
+      var recap = $$('[data-recap]', form);
+      if (recap.length) {
+        data.message = recap.filter(function (f) { return f.type !== 'radio' || f.checked; }).map(function (f) {
+          delete data[f.name];
+          return f.value.trim() ? f.dataset.recap + ' : ' + f.value.trim() : '';
+        }).filter(Boolean).join('\n');
+        if (!data.email) delete data.email;
+      }
       data.source = form.dataset.source;
       data.page = location.pathname;
       data._subject = 'Cohesif Auto — ' + (data.projet || 'Demande') + ' — ' + (data.nom || '');

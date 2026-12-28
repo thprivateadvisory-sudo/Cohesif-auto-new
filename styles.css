@@ -488,14 +488,42 @@ a.pole:hover { border-color: var(--ink-900); transform: translateY(-2px); }
   * { animation: none !important; }
 }
 
+/* ---------- Rachat de véhicules ---------- */
+.sell { padding-top: 0; }
+.sell-box { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding: 48px; border: 1px solid var(--ink-200); border-radius: var(--r-lg); background: var(--blue-50); }
+.sell-box h2 { margin: 12px 0 14px; }
+.sell-box .svc-list { margin: 0; }
+.choice-set { border: 0; padding: 0; min-width: 0; }
+.choice-set legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink-700); }
+.choice-set .choice { font-weight: 400; }
+.choice:has(input:focus-visible) { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+
+/* ---------- Nos véhicules à vendre ---------- */
+.stock-vide { max-width: 640px; margin: 0 auto; padding: 56px 32px; text-align: center; border: 1px solid var(--ink-200); border-radius: var(--r-lg); background: var(--ink-50); }
+.stock-vide h2 { font-size: clamp(24px, 3vw, 32px); }
+.stock-vide p { margin-top: 12px; }
+.stock-vide .hero-ctas { justify-content: center; }
+.stock-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; list-style: none; padding: 0; }
+.stock-carte { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--ink-200); border-radius: var(--r-lg); overflow: hidden; background: var(--white); color: inherit; transition: border-color .15s, box-shadow .15s; }
+.stock-carte:hover { border-color: var(--ink-900); box-shadow: var(--shadow-md); }
+.stock-carte:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 3px; }
+.stock-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #eceff3; color: var(--ink-500); font-size: 14px; }
+.stock-photo img { width: 100%; height: 100%; object-fit: cover; }
+.stock-photo em { position: absolute; top: 14px; left: 14px; padding: 5px 14px; border-radius: var(--pill); background: var(--ink-900); color: var(--white); font-style: normal; font-weight: 600; font-size: 13.5px; }
+.stock-infos { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 20px 22px 22px; }
+.stock-infos b { font-size: 19px; letter-spacing: -0.015em; line-height: 1.25; color: var(--ink-900); }
+.stock-infos span { font-size: 14.5px; color: var(--ink-500); }
+.stock-infos strong { margin-top: auto; padding-top: 14px; font-size: 24px; letter-spacing: -0.02em; color: var(--ink-900); }
+.stock-tous { margin-top: 28px; }
+
 /* ---------- Responsive ---------- */
 /* Le numéro reste visible dans la barre du haut : on évite que le menu déborde */
-@media (max-width: 1500px) {
+@media (max-width: 1600px) {
   .header-phone span { display: none; }
   .nav { gap: 22px; }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .nav { display: none; }
   .menu-toggle { display: inline-flex; }
 }
@@ -543,6 +571,7 @@ a.pole:hover { border-color: var(--ink-900); transform: translateY(-2px); }
   .trust-item:nth-child(n+3) { border-bottom: 1px solid var(--ink-200); }
   .trust-item:last-child { border-bottom: 0; }
   .services-grid { grid-template-columns: 1fr; }
+  .sell-box { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
   .svc-lg, .svc-sm { grid-column: auto; }
   .svc-body { padding: 22px; }
   .process { grid-template-columns: 1fr; }
