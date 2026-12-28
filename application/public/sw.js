@@ -1,0 +1,5 @@
+// L'application s'ouvre même sans réseau. Les données (/api) et les passeports (/p) passent toujours par le réseau.
+const V = 'ca-1', F = ['/', '/app.css', '/app.js', '/base.js', '/photo.js', '/son.js', '/studio.js', '/analyse.js', '/capteur.js', '/inter.woff2', '/img/logo-blanc.webp'];
+addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(F))); skipWaiting(); });
+addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k !== V).map((k) => caches.delete(k))))); clients.claim(); });
+addEventListener('fetch', (e) => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.startsWith('/p/')) return; e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const c = r.clone(); caches.open(V).then((k) => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('/')))); });

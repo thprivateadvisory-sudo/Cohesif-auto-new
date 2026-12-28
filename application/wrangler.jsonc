@@ -1,0 +1,29 @@
+{
+  // Application Cohesif Auto : indépendante du site cohesifauto.fr.
+  "name": "cohesif-auto-app",
+  "main": "src/worker.js",
+  "account_id": "9ed1a01cb0cc27dcf9d6b107b7f97df5",
+  "compatibility_date": "2026-11-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/p/*"], "not_found_handling": "single-page-application" },
+  "durable_objects": { "bindings": [
+    { "name": "COMPTES", "class_name": "Compte" },
+    { "name": "ANNUAIRE", "class_name": "Annuaire" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compte", "Annuaire"] }],
+  // Détourage des photos (même service que l'Espace Groupe Cohesif).
+  "images": { "binding": "IMAGES" },
+  // Les demandes de vente arrivent dans l'Espace, comme celles du site.
+  "services": [{ "binding": "ESPACE", "service": "espace-groupe-cohesif" }],
+  "vars": {
+    "EMAIL_FROM": "Cohesif Auto <noreply@cohesifauto.fr>",
+    "CONTACT": "cohesifauto@gmail.com"
+  }
+  // Secrets (wrangler secret put …, ou tableau de bord Cloudflare) :
+  //   ANTHROPIC_API_KEY       l'IA (sans elle, tout marche sauf l'IA)
+  //   CODE_INVITATION         si présent, il faut ce code pour créer un compte, et le compte créé a l’offre Famille
+  //   RESEND_API_KEY          e-mail de mot de passe oublié
+  //   STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET   abonnements
+}
