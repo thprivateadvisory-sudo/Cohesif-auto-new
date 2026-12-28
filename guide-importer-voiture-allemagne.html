@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -161,8 +161,9 @@
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="chasseur-automobile.html">Chasseur auto</a>
-      <a href="import-voiture-allemagne.html">Import Allemagne</a>
+      <a href="import-voiture-allemagne.html">Import</a>
       <a href="voiture-prestige.html">Prestige</a>
+      <a href="vendre-ma-voiture.html">Vendre</a>
       <a href="vehicules-entreprise-lld.html">Entreprises</a>
       <a href="financement-voiture.html">Financement</a>
       <a href="index.html#tarifs">Tarifs</a>
@@ -190,12 +191,13 @@
   <nav aria-label="Navigation mobile">
     <a href="./">Accueil</a>
     <a href="chasseur-automobile.html">Chasseur auto</a>
-    <a href="import-voiture-allemagne.html">Import Allemagne</a>
+    <a href="import-voiture-allemagne.html">Import</a>
     <a href="voiture-prestige.html">Prestige</a>
+    <a href="vendre-ma-voiture.html">Vendre</a>
     <a href="vehicules-entreprise-lld.html">Entreprises</a>
     <a href="financement-voiture.html">Financement</a>
     <a href="index.html#tarifs">Tarifs</a>
-      <a href="guides.html">Guides</a>
+    <a href="guides.html">Guides</a>
   </nav>
   <div class="mobile-menu-actions">
     <a href="#contact" class="btn btn-primary btn-block">Lancer ma recherche</a>
@@ -207,8 +209,7 @@
 <section class="page-hero no-media">
   <div class="container">
     <div>
-      <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="index.html#tarifs">Tarifs</a>
-      <a href="guides.html">Guides</a></li><li aria-current="page">Importer une voiture d&#x27;Allemagne</li></ol></nav>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="guides.html">Guides</a></li><li aria-current="page">Importer une voiture d&#x27;Allemagne</li></ol></nav>
       <span class="eyebrow">Guide import</span>
       <h1>Importer une voiture d'Allemagne : le guide complet</h1>
       <p class="hero-lead">Où chercher, quoi vérifier, quels documents réclamer et comment immatriculer le véhicule en France : toutes les étapes d'un import réussi.</p>
@@ -243,7 +244,7 @@
 <div class="callout warn"><p>Ne versez jamais d'acompte à un vendeur que vous n'avez pas pu vérifier. Les fausses annonces de véhicules « bloqués à l'étranger » sont une arnaque classique.</p></div>
 
 <h2 id="etape-3-acheter-et-payer-en-securite">Étape 3 : acheter et payer en sécurité</h2>
-<p>Exigez un <strong>contrat de vente</strong> (Kaufvertrag) ou une facture mentionnant le numéro de châssis (VIN), le prix, la date et le kilométrage. Pour un véhicule neuf au sens fiscal (moins de 6 mois ou moins de 6 000 km), l'achat se fait hors taxes en Allemagne et la TVA est payée en France.</p>
+<p>Exigez un <strong>contrat de vente</strong> (Kaufvertrag) ou une facture mentionnant le numéro de châssis (VIN), le prix, la date et le kilométrage. Pour un véhicule neuf au sens fiscal (moins de 6 mois ou moins de 6 000 km), l'achat se fait hors taxes en Allemagne et la TVA est payée en France.</p>
 
 <h2 id="etape-4-rapatrier-le-vehicule">Étape 4 : rapatrier le véhicule</h2>
 <p>Deux solutions : le <strong>transport par camion</strong>, le plus simple et le plus sûr, ou le <strong>convoyage par la route</strong> avec des plaques d'export allemandes (Ausfuhrkennzeichen) et l'assurance correspondante. Le transport par camion évite d'ajouter des kilomètres et les aléas du trajet.</p>
@@ -292,7 +293,7 @@
       </details>
       <details>
         <summary>Faut-il payer des droits de douane ?</summary>
-        <div class="ans"><p>Non, il n'y a pas de droits de douane entre pays de l'Union européenne. La TVA n'est due en France que pour un véhicule neuf au sens fiscal (moins de 6 mois ou moins de 6 000 km).</p></div>
+        <div class="ans"><p>Non, il n'y a pas de droits de douane entre pays de l'Union européenne. La TVA n'est due en France que pour un véhicule neuf au sens fiscal (moins de 6 mois ou moins de 6 000 km).</p></div>
       </details>
       <details>
         <summary>Combien de temps dure un import d&#x27;Allemagne ?</summary>
@@ -364,6 +365,7 @@
           <select id="cf-projet" name="projet" required>
             <option value="Acheter un véhicule">Acheter un véhicule</option>
             <option value="Importer d&#x27;Europe" selected>Importer un véhicule d&#x27;Europe</option>
+            <option value="Vendre un véhicule">Vendre mon véhicule</option>
             <option value="Flotte entreprise">Véhicules pour mon entreprise</option>
             <option value="Pièce de collection">Pièce rare / collection</option>
             <option value="Financement">Financement</option>
@@ -414,7 +416,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="img/logo-cohesif-auto-white.webp" alt="Cohesif Auto" loading="lazy" width="173" height="34">
-        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
+        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, rachat de voitures, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
       </div>
       <div>
         <h4>Services</h4>
@@ -427,6 +429,7 @@
           <li><a href="financement-voiture.html">Financement auto</a></li>
           <li><a href="pieces-auto-collection.html">Pièces de collection</a></li>
           <li><a href="mandataire-auto-paris.html">Mandataire auto Paris</a></li>
+          <li><a href="vendre-ma-voiture.html">Vendre ma voiture</a></li>
         </ul>
       </div>
       <div>
@@ -475,6 +478,6 @@
   <a class="mb-wa" href="https://wa.me/33756855727?text=Bonjour%2C%20je%20cherche%20un%20v%C3%A9hicule%20%3A%20" target="_blank" rel="noopener" data-track="bar_whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="mb-quote" href="#contact" data-track="bar_quote">Mes propositions</a>
 </nav>
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>

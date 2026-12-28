@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-urus.webp" imagesrcset="img/hero-urus-800.webp 800w, img/hero-urus.webp 1528w" imagesizes="100vw">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 
 <script type="application/ld+json">
 {
@@ -146,8 +146,9 @@
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="chasseur-automobile.html">Chasseur auto</a>
-      <a href="import-voiture-allemagne.html">Import Allemagne</a>
+      <a href="import-voiture-allemagne.html">Import</a>
       <a href="voiture-prestige.html">Prestige</a>
+      <a href="vendre-ma-voiture.html">Vendre</a>
       <a href="vehicules-entreprise-lld.html">Entreprises</a>
       <a href="financement-voiture.html">Financement</a>
       <a href="#tarifs">Tarifs</a>
@@ -174,8 +175,9 @@
   </div>
   <nav aria-label="Navigation mobile">
     <a href="chasseur-automobile.html">Chasseur auto</a>
-    <a href="import-voiture-allemagne.html">Import Allemagne</a>
+    <a href="import-voiture-allemagne.html">Import</a>
     <a href="voiture-prestige.html">Prestige</a>
+    <a href="vendre-ma-voiture.html">Vendre</a>
     <a href="vehicules-entreprise-lld.html">Entreprises</a>
     <a href="financement-voiture.html">Financement</a>
     <a href="#tarifs">Tarifs</a>
@@ -409,6 +411,29 @@
           <a href="pieces-auto-collection.html" class="svc-link">Pièces de collection <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RACHAT ============ -->
+<section class="section sell" id="vendre">
+  <div class="container">
+    <div class="sell-box reveal">
+      <div>
+        <span class="eyebrow">Rachat de véhicules</span>
+        <h2>Vendez-nous votre voiture, <span class="accent">même à refaire.</span></h2>
+        <p>On la rachète en l'état et on vient la récupérer. Pas d'annonce, pas de visites, pas de réparations à avancer.</p>
+        <div class="hero-ctas">
+          <a href="vendre-ma-voiture.html#contact" class="btn btn-primary" data-track="home_sell">Proposer ma voiture <svg><use href="#i-arrow"/></svg></a>
+          <a href="vendre-ma-voiture.html" class="btn btn-ghost">Comment ça marche</a>
+        </div>
+      </div>
+      <ul class="svc-list">
+        <li><svg><use href="#i-check"/></svg>Roulante, avec ou sans réparations à prévoir</li>
+        <li><svg><use href="#i-check"/></svg>En panne ou immobilisée</li>
+        <li><svg><use href="#i-check"/></svg>Accidentée</li>
+        <li><svg><use href="#i-check"/></svg>Contrôle technique dépassé ou refusé</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -816,7 +841,7 @@
       <details>
         <summary>Pouvez-vous reprendre ma voiture actuelle ?</summary>
         <div class="ans">
-          <p>Oui, la reprise de votre véhicule actuel est possible. Précisez-le lors de votre demande : nous l'estimons et la déduisons du prix final.</p>
+          <p>Oui, la reprise de votre véhicule actuel est possible. Précisez-le lors de votre demande : nous l'estimons et la déduisons du prix final. Nous rachetons aussi votre voiture sans achat en échange, même en panne ou à réparer. <a href="vendre-ma-voiture.html">Vendre ma voiture</a></p>
         </div>
       </details>
       <details>
@@ -863,6 +888,7 @@
           <select id="cf-projet" name="projet" required>
             <option value="Acheter un véhicule">Acheter un véhicule</option>
             <option value="Importer d'Europe">Importer un véhicule d'Europe</option>
+            <option value="Vendre un véhicule">Vendre mon véhicule</option>
             <option value="Flotte entreprise">Véhicules pour mon entreprise</option>
             <option value="Pièce de collection">Pièce rare / collection</option>
             <option value="Financement">Financement</option>
@@ -914,7 +940,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="img/logo-cohesif-auto-white.webp" alt="Cohesif Auto" loading="lazy" width="173" height="34">
-        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
+        <p>Mandataire et chasseur automobile : achat accompagné, import de véhicules d'Europe, rachat de voitures, flottes d'entreprise et pièces de collection. Le pôle mobilité du Groupe Cohesif.</p>
       </div>
       <div>
         <h4>Services</h4>
@@ -927,6 +953,7 @@
           <li><a href="financement-voiture.html">Financement auto</a></li>
           <li><a href="pieces-auto-collection.html">Pièces de collection</a></li>
           <li><a href="mandataire-auto-paris.html">Mandataire auto Paris</a></li>
+          <li><a href="vendre-ma-voiture.html">Vendre ma voiture</a></li>
         </ul>
       </div>
       <div>
@@ -1078,7 +1105,7 @@
   ]
 }
 </script>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 <script src="paiement.js?v=4" defer></script>
 </body>
 </html>

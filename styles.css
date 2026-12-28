@@ -488,14 +488,24 @@ a.pole:hover { border-color: var(--ink-900); transform: translateY(-2px); }
   * { animation: none !important; }
 }
 
+/* ---------- Rachat de véhicules ---------- */
+.sell { padding-top: 0; }
+.sell-box { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding: 48px; border: 1px solid var(--ink-200); border-radius: var(--r-lg); background: var(--blue-50); }
+.sell-box h2 { margin: 12px 0 14px; }
+.sell-box .svc-list { margin: 0; }
+.choice-set { border: 0; padding: 0; min-width: 0; }
+.choice-set legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink-700); }
+.choice-set .choice { font-weight: 400; }
+.choice:has(input:focus-visible) { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+
 /* ---------- Responsive ---------- */
 /* Le numéro reste visible dans la barre du haut : on évite que le menu déborde */
-@media (max-width: 1500px) {
+@media (max-width: 1600px) {
   .header-phone span { display: none; }
   .nav { gap: 22px; }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .nav { display: none; }
   .menu-toggle { display: inline-flex; }
 }
@@ -543,6 +553,7 @@ a.pole:hover { border-color: var(--ink-900); transform: translateY(-2px); }
   .trust-item:nth-child(n+3) { border-bottom: 1px solid var(--ink-200); }
   .trust-item:last-child { border-bottom: 0; }
   .services-grid { grid-template-columns: 1fr; }
+  .sell-box { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
   .svc-lg, .svc-sm { grid-column: auto; }
   .svc-body { padding: 22px; }
   .process { grid-template-columns: 1fr; }
