@@ -25,7 +25,7 @@ La fausse IA renvoie des réponses d'exemple. Elle vérifie les branchements, pa
 
 ## Mettre en ligne
 
-`npm run deploy`, puis les secrets dans Cloudflare : Workers, `cohesif-auto-app`, Settings, Variables and Secrets, type Secret.
+`npm run deploy` (ou `npm run deploy:integre` si l’envoi des fichiers statiques est refusé), puis les secrets dans Cloudflare : Workers, `cohesif-auto-app`, Settings, Variables and Secrets, type Secret.
 
 | Secret | À quoi il sert | Sans lui |
 |---|---|---|
