@@ -24,7 +24,7 @@ PHONE = "07 56 85 57 27"
 EMAIL = "cohesifauto@gmail.com"
 WA = "https://wa.me/33756855727?text=Bonjour%2C%20je%20cherche%20un%20v%C3%A9hicule%20%3A%20"
 TODAY = date.today().isoformat()
-ASSET_V = "9"
+ASSET_V = "10"
 JS_V = "5"
 
 NAV = [
