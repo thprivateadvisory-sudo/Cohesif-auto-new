@@ -25,7 +25,7 @@ export function trier(v, fiches) {
     if (v.mise_circ && a && b) { const max = new Date(b + 'T12:00:00Z'); max.setUTCMonth(max.getUTCMonth() + 18); if (v.mise_circ < a || v.mise_circ > max.toISOString().slice(0, 10)) continue; }
     // Type différent alors que la fiche donne ses types et qu'on connaît le nôtre : ce n'est pas notre voiture.
     if (rec && types.length && !types.some((t) => t.base === rec.base)) continue;
-    sortie.push({ numero: f.numero_fiche, publie: String(f.date_publication || '').slice(0, 10), modeles: f.modeles_ou_references, motif: f.motif_rappel, risques: f.risques_encourus, fabrique: a && b ? [a, b] : null, lien: /^https:\/\//.test(f.lien_vers_la_fiche_rappel || '') ? f.lien_vers_la_fiche_rappel : null, niveau: memeType ? 'precis' : 'modele' });
+    sortie.push({ numero: f.numero_fiche, publie: String(f.date_publication || '').slice(0, 10), modeles: f.modeles_ou_references, motif: f.motif_rappel || 'Motif non précisé', risques: f.risques_encourus, fabrique: a && b ? [a, b] : null, lien: /^https:\/\//.test(f.lien_vers_la_fiche_rappel || '') ? f.lien_vers_la_fiche_rappel : null, niveau: memeType ? 'precis' : 'modele' });
   }
   return sortie.sort((x, y) => (x.niveau === y.niveau ? (x.publie < y.publie ? 1 : -1) : x.niveau === 'precis' ? -1 : 1));
 }
