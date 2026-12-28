@@ -54,8 +54,8 @@ export class Compte extends DurableObject {
   // ---------- véhicules ----------
   vehicules() {
     return this.tous('SELECT * FROM vehicules ORDER BY id').map((v) => {
-      const p = this.un('SELECT id, v, studio FROM photos WHERE vehicule = ? AND angle NOT IN (\'plaque\') ORDER BY studio DESC, CASE angle WHEN \'av_g\' THEN 0 WHEN \'av_d\' THEN 1 ELSE 2 END, id LIMIT 1', v.id);
-      return { id: v.id, marque: v.marque, modele: v.modele, nom: v.nom, immat: v.immat, km: v.km, mise_circ: v.mise_circ, usage: v.usage, vente: !!v.vente, photo: p, alerte: this.vehicule(v.id).echeances.find((e) => e.etat !== 'ok') || null };
+      const p = this.un('SELECT id, v, studio, cut FROM photos WHERE vehicule = ? AND angle NOT IN (\'plaque\') ORDER BY cut DESC, studio DESC, CASE angle WHEN \'av_g\' THEN 0 WHEN \'av_d\' THEN 1 ELSE 2 END, id LIMIT 1', v.id);
+      return { id: v.id, marque: v.marque, modele: v.modele, nom: v.nom, version: v.version, immat: v.immat, km: v.km, mise_circ: v.mise_circ, usage: v.usage, vente: !!v.vente, photo: p, alerte: this.vehicule(v.id).echeances.find((e) => e.etat !== 'ok') || null };
     });
   }
   champs(b) {

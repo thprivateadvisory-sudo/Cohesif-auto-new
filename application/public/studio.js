@@ -152,6 +152,6 @@ function apPlaque(x, [[x1, y1], [x2, y2]]) {
   const l = Math.hypot(x2 - x1, y2 - y1) * 1.04, hh = l * 0.225;
   x.save(); x.translate((x1 + x2) / 2, (y1 + y2) / 2); x.rotate(Math.atan2(y2 - y1, x2 - x1));
   x.beginPath(); x.roundRect(-l / 2, -hh / 2, l, hh, hh * 0.12); x.fillStyle = '#fff'; x.fill(); x.lineWidth = Math.max(1, hh * 0.05); x.strokeStyle = '#20242c'; x.stroke();
-  x.fillStyle = '#0b1220'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${hh * 0.5}px Inter, system-ui, sans-serif`; x.fillText('COHESIF AUTO', 0, hh * 0.04, l * 0.88); x.restore();
+  x.fillStyle = '#0b1220'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${hh * 0.5}px Archivo, system-ui, sans-serif`; x.fillText('COHESIF AUTO', 0, hh * 0.04, l * 0.88); x.restore();
 }
 export { AP_CONSEIL, AP_FONDS, apSvg, apImg, apToile, apControle, apStudio };
