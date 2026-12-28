@@ -25,19 +25,24 @@ EMAIL = "cohesifauto@gmail.com"
 WA = "https://wa.me/33756855727?text=Bonjour%2C%20je%20cherche%20un%20v%C3%A9hicule%20%3A%20"
 WA_VENTE = "https://wa.me/33756855727?text=Bonjour%2C%20je%20souhaite%20vendre%20ma%20voiture%20%3A%20"
 TODAY = date.today().isoformat()
-ASSET_V = "11"
-JS_V = "6"
+ASSET_V = "12"
+JS_V = "7"
+STOCK_V = "1"
 
 NAV = [
+    ("Acheter", "nos-vehicules.html"),
+    ("Vendre", "vendre-ma-voiture.html"),
     ("Chasseur auto", "chasseur-automobile.html"),
     ("Import", "import-voiture-allemagne.html"),
     ("Prestige", "voiture-prestige.html"),
-    ("Vendre", "vendre-ma-voiture.html"),
     ("Entreprises", "vehicules-entreprise-lld.html"),
     ("Financement", "financement-voiture.html"),
     ("Tarifs", "index.html#tarifs"),
     ("Guides", "guides.html"),
 ]
+
+# Neuf entrées ne tiennent pas dans la barre : Prestige reste dans le menu mobile, l'accueil et le pied de page.
+NAV_BARRE = [n for n in NAV if n[0] != "Prestige"]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 SERVICES = [p for p in PAGES if p["kind"] == "service"]
@@ -119,7 +124,7 @@ def cta_label(forfait, vente=False):
 
 
 def header(forfait=None, vente=False):
-    nav = "\n".join(f'      <a href="{h}">{esc(l)}</a>' for l, h in NAV)
+    nav = "\n".join(f'      <a href="{h}">{esc(l)}</a>' for l, h in NAV_BARRE)
     mnav = "\n".join(f'    <a href="{h}">{esc(l)}</a>' for l, h in NAV)
     return f"""{ICON_SPRITE}
 <div class="topbar">
@@ -257,8 +262,10 @@ def related_html(slugs, title="À lire aussi"):
 """
 
 
-def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous cherchez. On s'occupe du reste."):
-    if forfait:
+def contact_html(projet, source, forfait=None, title="Dites-nous ce que vous cherchez. On s'occupe du reste.", lead=None):
+    if lead:
+        legal = "Demande gratuite et sans engagement."
+    elif forfait:
         lead = f"Premier échange gratuit, souvent dans la journée. Recherche {forfait}, déduite de nos honoraires si vous achetez."
         legal = "Demande gratuite et sans engagement."
     else:
@@ -485,6 +492,7 @@ def footer(vente=False):
       <div>
         <h4>Services</h4>
         <ul>
+          <li><a href="nos-vehicules.html">Nos véhicules à vendre</a></li>
 {svc}
         </ul>
       </div>
@@ -725,6 +733,60 @@ def build_hub():
     return out
 
 
+def stock_vide():
+    return """<div class="stock-vide">
+        <h2>Aucun véhicule en vente pour le moment</h2>
+        <p>Nos prochaines voitures arrivent ici dès qu'elles sont prêtes. Dites-nous ce que vous cherchez : on vous appelle si l'une d'elles vous correspond.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary" data-track="stock_vide">Dire ce que je cherche</a>
+          <a href="vendre-ma-voiture.html" class="btn btn-ghost">Vendre ma voiture</a>
+        </div>
+      </div>"""
+
+
+def build_stock():
+    """Page « Nos véhicules à vendre » : la liste vient de l'Espace Groupe Cohesif (stock.js)."""
+    slug, h1 = "nos-vehicules.html", "Nos véhicules à vendre"
+    desc = "Voitures d'occasion vendues par Cohesif Auto : photos, carnet d'entretien, contrôle technique et défauts annoncés. Garantie légale de conformité comprise."
+    trail = [("Accueil", "./"), (h1, slug)]
+    schemas = [breadcrumb_schema(trail), {
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
+        "url": SITE + "/" + slug, "provider": ORG}]
+    out = head("Voitures d'occasion à vendre | Cohesif Auto", desc, slug, schemas=schemas)
+    out += header("dès 99 €")
+    out += f"""
+<main>
+<section class="page-hero no-media">
+  <div class="container">
+    <div>
+      {breadcrumb_html(trail)}
+      <span class="eyebrow">Voitures d'occasion</span>
+      <h1>{h1}</h1>
+      <p class="hero-lead">Des voitures que nous avons achetées, remises en état et que nous vendons nous-mêmes. Le prix, l'entretien et les défauts sont affichés.</p>
+      <ul class="hero-checks">
+        <li><svg><use href="#i-check"/></svg>Travaux notés dans un carnet</li>
+        <li><svg><use href="#i-check"/></svg>Défauts photographiés</li>
+        <li><svg><use href="#i-check"/></svg>Garantie légale de conformité</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="stock" aria-live="polite">
+      {stock_vide()}
+    </div>
+  </div>
+</section>
+"""
+    out += related_html(["chasseur-automobile.html", "financement-voiture.html", "vendre-ma-voiture.html"], "Vous ne trouvez pas la bonne voiture ?")
+    out += contact_html("Acheter un véhicule", "Page " + slug, title="Dites-nous quelle voiture il vous faut.",
+                        lead="On vous appelle si une voiture de notre stock vous correspond. Nous pouvons aussi la chercher pour vous ailleurs, en France ou en Europe : recherche dès 99 €, déduite de nos honoraires si vous achetez.")
+    out += "</main>\n" + footer() + f'<script src="stock.js?v={STOCK_V}" defer></script>\n' + tail()
+    return out
+
+
 def build_404():
     out = head("Page introuvable | Cohesif Auto", "Cette page n'existe pas ou a été déplacée.", "404.html", noindex=True)
     out = out.replace('href="styles.css', 'href="/styles.css')
@@ -760,7 +822,7 @@ def build_404():
 
 
 def build_sitemap():
-    urls = [("", "1.0", "weekly")]
+    urls = [("", "1.0", "weekly"), ("nos-vehicules.html", "0.9", "daily")]
     urls += [(p["slug"], "0.9", "monthly") for p in SERVICES]
     urls += [("guides.html", "0.7", "weekly")]
     urls += [(p["slug"], "0.8", "monthly") for p in GUIDES]
@@ -782,6 +844,7 @@ def build_llms():
         f"Contact : +33 7 56 85 57 27 (téléphone et WhatsApp) · {EMAIL} · 200 rue de la Croix-Nivert, 75015 Paris. Financement via Cohesif Leasing.",
         "",
         "## Services",
+        f"- [Nos véhicules à vendre]({SITE}/nos-vehicules.html) : Voitures d'occasion achetées, remises en état et vendues par Cohesif Auto.",
     ]
     lines += [f"- [{p['card_title']}]({SITE}/{p['slug']}) : {p['card_text']}" for p in SERVICES]
     lines += ["", "## Guides"]
@@ -812,6 +875,7 @@ if __name__ == "__main__":
     for p in PAGES:
         write(p["slug"], build_page(p))
     write("guides.html", build_hub())
+    write("nos-vehicules.html", build_stock())
     write("404.html", build_404())
     write("sitemap.xml", build_sitemap())
     write("llms.txt", build_llms())

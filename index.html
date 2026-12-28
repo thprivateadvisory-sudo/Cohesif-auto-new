@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-urus.webp" imagesrcset="img/hero-urus-800.webp 800w, img/hero-urus.webp 1528w" imagesizes="100vw">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 
 <script type="application/ld+json">
 {
@@ -145,10 +145,10 @@
       <img src="img/logo-cohesif-auto.webp" alt="Cohesif Auto" width="183" height="36">
     </a>
     <nav class="nav" aria-label="Navigation principale">
+      <a href="nos-vehicules.html">Acheter</a>
+      <a href="vendre-ma-voiture.html">Vendre</a>
       <a href="chasseur-automobile.html">Chasseur auto</a>
       <a href="import-voiture-allemagne.html">Import</a>
-      <a href="voiture-prestige.html">Prestige</a>
-      <a href="vendre-ma-voiture.html">Vendre</a>
       <a href="vehicules-entreprise-lld.html">Entreprises</a>
       <a href="financement-voiture.html">Financement</a>
       <a href="#tarifs">Tarifs</a>
@@ -174,10 +174,11 @@
     </button>
   </div>
   <nav aria-label="Navigation mobile">
+    <a href="nos-vehicules.html">Acheter</a>
+    <a href="vendre-ma-voiture.html">Vendre</a>
     <a href="chasseur-automobile.html">Chasseur auto</a>
     <a href="import-voiture-allemagne.html">Import</a>
     <a href="voiture-prestige.html">Prestige</a>
-    <a href="vendre-ma-voiture.html">Vendre</a>
     <a href="vehicules-entreprise-lld.html">Entreprises</a>
     <a href="financement-voiture.html">Financement</a>
     <a href="#tarifs">Tarifs</a>
@@ -412,6 +413,18 @@
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ STOCK : affiché seulement s'il y a des voitures en vente (stock.js) ============ -->
+<section class="section sell" id="en-vente" hidden>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">En vente maintenant</span>
+      <h2>Nos véhicules, <span class="accent">prêts à partir.</span></h2>
+    </div>
+    <div id="stock" data-max="3"></div>
+    <p class="stock-tous"><a href="nos-vehicules.html" class="btn btn-ghost">Voir tous nos véhicules</a></p>
   </div>
 </section>
 
@@ -945,6 +958,7 @@
       <div>
         <h4>Services</h4>
         <ul>
+          <li><a href="nos-vehicules.html">Nos véhicules à vendre</a></li>
           <li><a href="chasseur-automobile.html">Chasseur automobile</a></li>
           <li><a href="import-voiture-allemagne.html">Import voiture Allemagne</a></li>
           <li><a href="import-voiture-europe.html">Import voiture Europe</a></li>
@@ -1105,7 +1119,8 @@
   ]
 }
 </script>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
+<script src="stock.js?v=1" defer></script>
 <script src="paiement.js?v=4" defer></script>
 </body>
 </html>
