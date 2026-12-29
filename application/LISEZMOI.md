@@ -39,7 +39,7 @@ Le modèle d'IA demande une conservation des données de 30 jours sur le compte 
 ## Ouvrir les abonnements
 
 1. Créer un produit et un prix mensuel par offre dans Stripe.
-2. Dans `src/offres.js`, remplir `prix` (affiché) et `prixStripe` (`price_…`).
+2. Dans `src/offres.js`, vérifier `prix` (affiché : 9,90 € et 19,90 € par mois) et remplir `prixStripe` (`price_…`).
 3. Dans Stripe, créer un webhook vers `/api/stripe` avec `customer.subscription.created`, `customer.subscription.updated` et `customer.subscription.deleted`, et activer le portail client.
 4. Ajouter les trois secrets Stripe.
 5. Adapter avant l'ouverture les conditions de vente et la politique de confidentialité : abonnement, rétractation, IA, papiers des clients.
