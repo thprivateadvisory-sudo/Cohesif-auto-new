@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Cohesif Auto</string>
+    <color name="bleu">#1746BF</color>
+    <color name="nuit">#04142B</color>
+    <color name="blanc">#FFFFFF</color>
+    <style name="Ouverture" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bleu</item>
+        <item name="android:statusBarColor">@color/bleu</item>
+    </style>
+</resources>

@@ -1,0 +1,4 @@
+@font-face{font-family:Archivo;src:url(/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0}body{font:17px/1.6 Archivo,system-ui,sans-serif;color:#0a0f1c;-webkit-text-size-adjust:100%}
+header{background:#1746bf;padding:calc(16px + env(safe-area-inset-top)) max(20px,calc((100vw - 680px)/2)) 34px;color:#fff}header img{display:block;margin-bottom:34px}h1{font-size:clamp(33px,8.5vw,52px);font-stretch:118%;font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}header p{margin-top:12px;color:#e6eeff}
+main{max-width:720px;margin:auto;padding:12px 20px 72px}h2{font-size:22px;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;margin:34px 0 10px}p,li{color:#4b5160;max-width:66ch}p+p,ul+p{margin-top:10px}ul,ol{padding-left:22px}li{margin:7px 0}b{color:#0a0f1c}a{color:#1b50d8}header a{color:inherit}

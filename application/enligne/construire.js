@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, copyFile
 import { createHash } from 'node:crypto';
 import { join, relative, extname } from 'node:path';
 const ici = import.meta.dirname, racine = join(ici, '..'), pub = join(racine, 'public'), sortie = join(ici, 'genere');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.json': 'application/json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 const tous = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? tous(p) : [p]; });
 rmSync(sortie, { recursive: true, force: true }); mkdirSync(sortie);
 const f = tous(pub).filter((p) => !p.endsWith('_headers')).map((p, i) => {

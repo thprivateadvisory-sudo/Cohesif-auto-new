@@ -49,3 +49,16 @@ Les garages partenaires se remplissent dans `GARAGES`, même fichier.
 ## Attention
 
 Le site est publié depuis la branche principale de ce dépôt. Avant d'y fusionner ce dossier, le déplacer dans son propre dépôt ou l'exclure de la publication, sinon ses fichiers seraient aussi servis sous cohesifauto.fr/application.
+
+## Application Android
+
+`android/` ouvre l'application en ligne en plein écran, sous le nom `fr.cohesifauto.app`. Une mise en ligne normale met donc aussi à jour l'application Android. Il ne faut renvoyer un fichier au Play Store que pour changer le nom, l'icône ou l'adresse.
+
+La clé d'envoi (`cohesif-auto-envoi.jks`) et son mot de passe ne sont pas dans ce dépôt. Pour fabriquer le fichier, avec le SDK Android :
+
+```
+cd android
+CLE_FICHIER=/chemin/cohesif-auto-envoi.jks CLE_MDP=... gradle bundleRelease
+```
+
+Le résultat est dans `app/build/outputs/bundle/release/`. Les textes et images de la fiche sont dans `store/`.

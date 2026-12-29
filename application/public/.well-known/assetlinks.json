@@ -1,0 +1,1 @@
+[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "android_app", "package_name": "fr.cohesifauto.app", "sha256_cert_fingerprints": ["14:34:7C:74:54:32:DC:26:CA:C0:07:70:04:89:9B:38:4D:59:8C:B1:F2:3D:96:C2:63:B3:73:66:DC:68:31:C7"] } }]

@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+// L'adresse de l'application en ligne. Si elle change, changer aussi la version puis renvoyer sur le Play Store.
+def adresse = 'cohesif-auto-app.muddy-fog-dddb.workers.dev'
+
+android {
+    namespace 'fr.cohesifauto.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'fr.cohesifauto.app' // définitif une fois publié
+        minSdk 24
+        targetSdk 36
+        versionCode 1 // +1 à chaque envoi
+        versionName '1.0.0'
+        manifestPlaceholders = [adresse: adresse]
+        resValue 'string', 'lien_verifie', "[{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${adresse}\\\"}}]"
+    }
+    signingConfigs {
+        envoi {
+            // La clé n'est jamais dans le dépôt : voir LISEZMOI.md.
+            if (System.getenv('CLE_FICHIER')) {
+                storeFile file(System.getenv('CLE_FICHIER'))
+                storePassword System.getenv('CLE_MDP')
+                keyAlias 'envoi'
+                keyPassword System.getenv('CLE_MDP')
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); signingConfig signingConfigs.envoi } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }

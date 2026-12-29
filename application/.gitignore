@@ -5,3 +5,9 @@ node_modules/
 !package-lock.json
 enligne/genere/
 enligne/wrangler.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
